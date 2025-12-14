@@ -1,0 +1,162 @@
+/* =========================
+   RESET BÁSICO
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: #e5e7eb;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* =========================
+   TEXTOS
+========================= */
+h1 {
+    font-size: 1.6rem;
+    color: #38bdf8;
+}
+
+p {
+    font-size: 1rem;
+    color: #cbd5f5;
+}
+
+/* =========================
+   BOTONES GENERALES
+========================= */
+button {
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #334155;
+    cursor: not-allowed;
+}
+
+/* =========================
+   CONTENEDOR TABLA + DADO
+========================= */
+#contenedorTabla {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 16px 0;
+}
+
+/* =========================
+   TABLERO (10x10 PERFECTO)
+========================= */
+table {
+    border-collapse: collapse;
+    width: 550px;
+    height: 550px;
+    background: #020617;
+}
+
+/* Celdas sin bordes reales */
+td {
+    padding: 0;
+}
+
+/* Botón = celda */
+td button {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    background-size: cover;
+    background-position: center;
+
+    /* “Borde” visual SIN romper tamaños */
+    outline: 1px solid #1e293b;
+    outline-offset: -1px;
+
+    cursor: pointer;
+}
+
+td button:disabled {
+    cursor: default;
+}
+
+/* =========================
+   DADO
+========================= */
+#dado {
+    width: 70px;
+    height: 70px;
+    filter: drop-shadow(0 0 6px rgba(56,189,248,0.5));
+}
+
+/* =========================
+   MENSAJES
+========================= */
+#mensajeRecord {
+    font-weight: bold;
+    min-height: 24px;
+}
+
+#salida {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    table {
+        width: 300px;
+        height: 300px;
+    }
+
+    #contenedorTabla {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    #dado {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@keyframes animarDado {
+    0%   { transform: rotate(0deg) scale(1); }
+    25%  { transform: rotate(90deg) scale(1.1); }
+    50%  { transform: rotate(180deg) scale(1); }
+    75%  { transform: rotate(270deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.dado-animado {
+    animation: animarDado 0.6s ease-in-out;
+}
+
